@@ -41,12 +41,23 @@ button{font:inherit;cursor:pointer}
 .btn{display:inline-flex;align-items:center;gap:.5em;padding:.85em 1.6em;font-weight:600;font-size:.95rem;text-decoration:none;border:2px solid transparent;transition:background .2s,color .2s,transform .2s;line-height:1.2}
 .btn svg{font-size:1.1em}
 /* forms */
-.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.est-form{--f-r:6px;--f-focus:#1d2f5e}
+.f-title{font-size:1.35rem;font-weight:700;line-height:1.25;margin:0 0 6px}
+.est-form .f-sub{font-size:.9rem;line-height:1.5;margin:0 0 20px;opacity:.85;max-width:none}
+.f-sub a{font-weight:700;white-space:nowrap;text-decoration:none}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .f-full{grid-column:1/-1}
-.est-form label span{display:block;font-size:.78rem;font-weight:500;margin-bottom:3px}
-.est-form input,.est-form select{width:100%;font:inherit;font-size:.92rem;padding:.65em .8em;border:1px solid #cfd5df;background:#fff;color:#222}
-.f-submit{width:100%;justify-content:center;margin-top:14px}
-.f-status{font-size:.85rem;margin:8px 0 0;min-height:1em}
+.est-form label span{display:block;font-size:.8rem;font-weight:600;margin-bottom:6px;color:#3b4252}
+.est-form .req{color:#c8202e;font-style:normal}
+.est-form input,.est-form select{width:100%;height:48px;font:inherit;font-size:.95rem;padding:0 14px;border:1px solid #d3d9e3;border-radius:var(--f-r);background:#fff;color:#1f2430;transition:border-color .15s,box-shadow .15s}
+.est-form input::placeholder{color:#9aa3b2}
+.est-form select{appearance:none;-webkit-appearance:none;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 10 5 5 5-5z' fill='%236b7385'/%3E%3C/svg%3E") no-repeat right 12px center/20px}
+.est-form input:focus,.est-form select:focus{outline:none;border-color:var(--f-focus);box-shadow:0 0 0 3px rgba(29,47,94,.15)}
+.est-form input:user-invalid{border-color:#c8202e}
+.f-submit{width:100%;justify-content:center;margin-top:18px;height:52px;font-size:1rem;white-space:nowrap}
+.est-form .f-note{font-size:.76rem;line-height:1.4;color:#7a8190;margin:10px 0 0;max-width:none}
+.f-status{font-size:.85rem;margin:6px 0 0;min-height:1em;font-weight:500}
+@media (max-width:560px){.f-grid{grid-template-columns:1fr}.est-form .f-submit{width:100%;padding:0 16px}}
 /* before/after */
 [data-ba]{position:relative;overflow:hidden;user-select:none;aspect-ratio:4/3;background:#ddd}
 [data-ba]>img,.ba-before img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -132,15 +143,16 @@ h2.t em{font-family:Caprasimo,serif;font-style:normal;font-weight:400;color:var(
 .est{margin-top:-30px;position:relative;z-index:2}
 .est-card{background:#fff;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.08);border:1px solid var(--line);display:grid;grid-template-columns:.75fr 1.25fr;overflow:hidden}
 .est-side{background:var(--navy);color:#fff;padding:36px 34px;display:flex;flex-direction:column;justify-content:center}
+.est-title{font-size:1.45rem;font-weight:700;margin:0 0 18px;color:#fff}
 .est-side small{text-transform:uppercase;letter-spacing:.12em;font-size:.75rem;opacity:.8}
 .est-side a{font-family:Caprasimo,serif;font-size:2rem;color:#fff;text-decoration:none;line-height:1.2;margin:6px 0 10px}
 .est-side p{opacity:.85;font-size:.92rem;margin:0}
-.est-card .est-form{padding:30px 34px}
+.est-card .est-form{padding:32px 34px 26px;--f-r:12px}
 .est-card .f-grid{grid-template-columns:repeat(3,1fr)}
 .est-card .f-full{grid-column:span 1}
 .est-card label:nth-child(1),.est-card label:nth-child(2){grid-column:span 1}
-.est-form input,.est-form select{border-radius:10px;background:var(--cream);border-color:var(--line)}
-.est-card .f-submit{width:auto;padding-left:44px;padding-right:44px}
+.est-card .est-form input,.est-card .est-form select{background-color:var(--cream);border-color:var(--line)}
+.est-card .f-submit{width:auto;padding:0 40px}
 /* sections */
 .sec{padding:96px 0}
 .sec-cream{background:var(--cream)}
@@ -274,19 +286,22 @@ h2.t em{font-family:Caprasimo,serif;font-style:normal;font-weight:400;color:var(
 </div></section>
 
 <div class="est"><div class="wrap"><div class="est-card">
-  <div class="est-side"><small>Call us today</small><a href="tel:+16044185500">(604) 418-5500</a><p>Or complete our form to contact us via email.</p></div>
-  <form class="est-form" action="#" method="post" data-est novalidate>
+  <div class="est-side"><h2 class="est-title">Request an Estimate</h2><small>Call us today</small><a href="tel:+16044185500">(604) 418-5500</a><p>Or complete our form to contact us via email.</p></div>
+  <form class="est-form" action="#" method="post" data-est novalidate aria-label="Request an estimate">
   
-  <div class="f-grid">
-    <label class="f-full"><span>First &amp; Last Name *</span><input name="name" autocomplete="name" required></label>
-    <label class="f-full"><span>Project Address</span><input name="address" autocomplete="street-address"></label>
-    <label class="f-full"><span>City, Province or Postal Code</span><input name="city" autocomplete="address-level2"></label>
-    <label><span>Phone *</span><input name="phone" type="tel" autocomplete="tel" required></label>
-    <label><span>Email *</span><input name="email" type="email" autocomplete="email" required></label>
-    <label class="f-full"><span>Requested Service</span><select name="service"><option value="">Select a service</option><option>Roofing</option><option>Skylights</option><option>Gutters</option></select></label>
+  <div class="f-body">
+    <div class="f-grid">
+      <label class="f-full"><span>First &amp; Last Name <i class="req" aria-hidden="true">*</i></span><input name="name" autocomplete="name" placeholder="Your name" required></label>
+      <label><span>Phone <i class="req" aria-hidden="true">*</i></span><input name="phone" type="tel" autocomplete="tel" placeholder="Phone number" required></label>
+      <label><span>Email <i class="req" aria-hidden="true">*</i></span><input name="email" type="email" autocomplete="email" placeholder="you@email.com" required></label>
+      <label class="f-full"><span>Project Address</span><input name="address" autocomplete="street-address" placeholder="Street address"></label>
+      <label><span>City, Province or Postal Code</span><input name="city" autocomplete="address-level2" placeholder="e.g. Surrey, BC"></label>
+      <label><span>Requested Service</span><select name="service"><option value="">Select a service</option><option>Roofing</option><option>Skylights</option><option>Gutters</option></select></label>
+    </div>
+    <button class="btn btn-red f-submit" type="submit">Request a Free Estimate</button>
+    <p class="f-note"><i class="req">*</i> Required fields</p>
+    <p class="f-status" role="status"></p>
   </div>
-  <button class="btn btn-red f-submit" type="submit">Submit</button>
-  <p class="f-status" role="status"></p>
 </form>
 </div></div></div>
 

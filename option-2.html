@@ -41,12 +41,23 @@ button{font:inherit;cursor:pointer}
 .btn{display:inline-flex;align-items:center;gap:.5em;padding:.85em 1.6em;font-weight:600;font-size:.95rem;text-decoration:none;border:2px solid transparent;transition:background .2s,color .2s,transform .2s;line-height:1.2}
 .btn svg{font-size:1.1em}
 /* forms */
-.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.est-form{--f-r:6px;--f-focus:#1d2f5e}
+.f-title{font-size:1.35rem;font-weight:700;line-height:1.25;margin:0 0 6px}
+.est-form .f-sub{font-size:.9rem;line-height:1.5;margin:0 0 20px;opacity:.85;max-width:none}
+.f-sub a{font-weight:700;white-space:nowrap;text-decoration:none}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .f-full{grid-column:1/-1}
-.est-form label span{display:block;font-size:.78rem;font-weight:500;margin-bottom:3px}
-.est-form input,.est-form select{width:100%;font:inherit;font-size:.92rem;padding:.65em .8em;border:1px solid #cfd5df;background:#fff;color:#222}
-.f-submit{width:100%;justify-content:center;margin-top:14px}
-.f-status{font-size:.85rem;margin:8px 0 0;min-height:1em}
+.est-form label span{display:block;font-size:.8rem;font-weight:600;margin-bottom:6px;color:#3b4252}
+.est-form .req{color:#c8202e;font-style:normal}
+.est-form input,.est-form select{width:100%;height:48px;font:inherit;font-size:.95rem;padding:0 14px;border:1px solid #d3d9e3;border-radius:var(--f-r);background:#fff;color:#1f2430;transition:border-color .15s,box-shadow .15s}
+.est-form input::placeholder{color:#9aa3b2}
+.est-form select{appearance:none;-webkit-appearance:none;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 10 5 5 5-5z' fill='%236b7385'/%3E%3C/svg%3E") no-repeat right 12px center/20px}
+.est-form input:focus,.est-form select:focus{outline:none;border-color:var(--f-focus);box-shadow:0 0 0 3px rgba(29,47,94,.15)}
+.est-form input:user-invalid{border-color:#c8202e}
+.f-submit{width:100%;justify-content:center;margin-top:18px;height:52px;font-size:1rem;white-space:nowrap}
+.est-form .f-note{font-size:.76rem;line-height:1.4;color:#7a8190;margin:10px 0 0;max-width:none}
+.f-status{font-size:.85rem;margin:6px 0 0;min-height:1em;font-weight:500}
+@media (max-width:560px){.f-grid{grid-template-columns:1fr}.est-form .f-submit{width:100%;padding:0 16px}}
 /* before/after */
 [data-ba]{position:relative;overflow:hidden;user-select:none;aspect-ratio:4/3;background:#ddd}
 [data-ba]>img,.ba-before img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -124,16 +135,16 @@ h2.big{font-size:clamp(2rem,3.6vw,3.1rem);font-weight:700;color:var(--ink);lette
 .hero-btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:32px}
 /* estimate band overlapping the hero */
 .est-band{position:relative;z-index:2;margin-top:-90px}
-.est-band .est-form{background:#fff;box-shadow:0 24px 60px rgba(13,21,41,.25);display:grid;grid-template-columns:300px 1fr;gap:0;border-top:5px solid var(--red)}
-.est-head{background:var(--navy);color:#fff;padding:30px 28px;display:flex;flex-direction:column;justify-content:center}
-.est-head .f-call{font-size:1.25rem;font-weight:700;margin:0 0 6px;line-height:1.3}
-.est-head .f-call a{color:#fff;display:block;font-size:1.55rem;text-decoration:none;white-space:nowrap}
-.est-head .f-sub{font-size:.8rem;opacity:.8;margin:0;text-transform:uppercase;letter-spacing:.08em}
-.est-body{padding:26px 28px}
-.est-body .f-grid{grid-template-columns:repeat(3,1fr)}
-.est-body .f-full{grid-column:span 1}
-.est-body .f-row-end{display:flex;align-items:end;gap:12px}
-.est-body .f-submit{margin-top:14px;width:auto;padding-left:40px;padding-right:40px}
+.est-band .est-form{background:#fff;box-shadow:0 24px 60px rgba(13,21,41,.18);display:grid;grid-template-columns:320px 1fr;border-top:4px solid var(--red);--f-r:3px}
+.est-band .f-head{background:var(--navy);color:#fff;padding:34px 32px;display:flex;flex-direction:column;justify-content:center}
+.est-band .f-title{font-size:1.5rem}
+.est-band .est-form .f-sub,.est-band .f-sub{margin:0;opacity:.9}
+.est-band .f-sub a{color:#fff;font-size:1.35rem;display:block;margin:4px 0 8px}
+.est-band .f-body{padding:30px 32px 24px}
+.est-band .f-grid{grid-template-columns:repeat(3,1fr)}
+.est-band .f-full{grid-column:span 1}
+.est-band .f-submit{width:auto;padding:0 38px}
+.est-band .f-foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 /* trust bar */
 .trust{padding:46px 0 10px}
 .trust-in{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line)}
@@ -234,7 +245,7 @@ h2.big{font-size:clamp(2rem,3.6vw,3.1rem);font-weight:700;color:var(--ink);lette
 .ft-areas{max-width:1240px;margin:0 auto;padding:0 32px 26px;font-size:.8rem;color:#7f889c}
 .ft-bottom{border-top:1px solid rgba(255,255,255,.08);max-width:1240px;margin:0 auto;padding:20px 32px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.8rem}
 .ft-bottom a{display:inline-flex;align-items:center;gap:8px}
-@media (max-width:1100px){.svc-row{grid-template-columns:repeat(3,1fr)}.mosaic,.recent{grid-template-columns:1fr 1fr}.est-body .f-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:1100px){.svc-row{grid-template-columns:repeat(3,1fr)}.mosaic,.recent{grid-template-columns:1fr 1fr}.est-band .f-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:980px){
   .menu-btn{display:block}
   .nav{position:absolute;top:100%;left:0;right:0;background:var(--ink);display:none}
@@ -246,7 +257,7 @@ h2.big{font-size:clamp(2rem,3.6vw,3.1rem);font-weight:700;color:var(--ink);lette
   .rv{flex-basis:88%}.steps{grid-template-columns:1fr}.step{padding:40px 0 0}
   .ft-wrap{grid-template-columns:1fr 1fr}.intro-media .awards{left:10px}
 }
-@media (max-width:600px){.hdr-in>.btn{padding:.7em 1em;white-space:nowrap;font-size:.85rem}.hdr-logo img{width:104px}.est-body .f-grid{grid-template-columns:1fr}.svc-row,.mosaic,.recent,.badges{grid-template-columns:1fr 1fr}.svc{min-height:420px}.ft-wrap{grid-template-columns:1fr}.sec,.rv-sec{padding:70px 0}.topbar .wrap{justify-content:center;flex-wrap:wrap;gap:10px}}
+@media (max-width:600px){.hdr-in>.btn{padding:.7em 1em;white-space:nowrap;font-size:.85rem}.hdr-logo img{width:104px}.est-band .f-grid{grid-template-columns:1fr}.est-band .f-submit{width:100%}.svc-row,.mosaic,.recent,.badges{grid-template-columns:1fr 1fr}.svc{min-height:420px}.ft-wrap{grid-template-columns:1fr}.sec,.rv-sec{padding:70px 0}.topbar .wrap{justify-content:center;flex-wrap:wrap;gap:10px}}
 /* ===== light mode ===== */
 .hdr{background:#fff;box-shadow:0 1px 0 var(--line)}
 .hdr.scrolled{box-shadow:0 8px 26px rgba(13,21,41,.1)}
@@ -314,18 +325,21 @@ h2.big{font-size:clamp(2rem,3.6vw,3.1rem);font-weight:700;color:var(--ink);lette
     <div class="hero-btns"><a class="btn btn-red" href="https://busyboysroofing.com/Contact-Us">Contact Us</a><a class="btn btn-ghost" href="https://busyboysroofing.com/project/">Our Projects</a></div>
   </div>
 </section>
-<div class="est-band"><div class="wrap"><form class="est-form" action="#" method="post" data-est novalidate>
-  <div class="est-head"><p class="f-call">Call us today: <a href="tel:+16044185500">(604) 418-5500</a></p><p class="f-sub">Or complete our form to contact us via email:</p>
-  </div><div class="est-body"><div class="f-grid">
-    <label class="f-full"><span>First &amp; Last Name *</span><input name="name" autocomplete="name" required></label>
-    <label class="f-full"><span>Project Address</span><input name="address" autocomplete="street-address"></label>
-    <label class="f-full"><span>City, Province or Postal Code</span><input name="city" autocomplete="address-level2"></label>
-    <label><span>Phone *</span><input name="phone" type="tel" autocomplete="tel" required></label>
-    <label><span>Email *</span><input name="email" type="email" autocomplete="email" required></label>
-    <label class="f-full"><span>Requested Service</span><select name="service"><option value="">Select a service</option><option>Roofing</option><option>Skylights</option><option>Gutters</option></select></label>
+<div class="est-band"><div class="wrap"><form class="est-form" action="#" method="post" data-est novalidate aria-labelledby="est-title">
+  <div class="f-head"><h2 class="f-title" id="est-title">Request an Estimate</h2><p class="f-sub">Call us today<a href="tel:+16044185500">(604) 418-5500</a>or complete our form to contact us via email.</p></div>
+  <div class="f-body">
+    <div class="f-grid">
+      <label class="f-full"><span>First &amp; Last Name <i class="req" aria-hidden="true">*</i></span><input name="name" autocomplete="name" placeholder="Your name" required></label>
+      <label><span>Phone <i class="req" aria-hidden="true">*</i></span><input name="phone" type="tel" autocomplete="tel" placeholder="Phone number" required></label>
+      <label><span>Email <i class="req" aria-hidden="true">*</i></span><input name="email" type="email" autocomplete="email" placeholder="you@email.com" required></label>
+      <label class="f-full"><span>Project Address</span><input name="address" autocomplete="street-address" placeholder="Street address"></label>
+      <label><span>City, Province or Postal Code</span><input name="city" autocomplete="address-level2" placeholder="e.g. Surrey, BC"></label>
+      <label><span>Requested Service</span><select name="service"><option value="">Select a service</option><option>Roofing</option><option>Skylights</option><option>Gutters</option></select></label>
+    </div>
+    <button class="btn btn-red f-submit" type="submit">Request a Free Estimate</button>
+    <p class="f-note"><i class="req">*</i> Required fields</p>
+    <p class="f-status" role="status"></p>
   </div>
-  <button class="btn btn-red f-submit" type="submit">Submit</button>
-  <p class="f-status" role="status"></p></div>
 </form></div></div>
 
 <div class="trust"><div class="wrap"><div class="trust-in">

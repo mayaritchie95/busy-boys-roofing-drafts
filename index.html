@@ -41,12 +41,23 @@ button{font:inherit;cursor:pointer}
 .btn{display:inline-flex;align-items:center;gap:.5em;padding:.85em 1.6em;font-weight:600;font-size:.95rem;text-decoration:none;border:2px solid transparent;transition:background .2s,color .2s,transform .2s;line-height:1.2}
 .btn svg{font-size:1.1em}
 /* forms */
-.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.est-form{--f-r:6px;--f-focus:#1d2f5e}
+.f-title{font-size:1.35rem;font-weight:700;line-height:1.25;margin:0 0 6px}
+.est-form .f-sub{font-size:.9rem;line-height:1.5;margin:0 0 20px;opacity:.85;max-width:none}
+.f-sub a{font-weight:700;white-space:nowrap;text-decoration:none}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .f-full{grid-column:1/-1}
-.est-form label span{display:block;font-size:.78rem;font-weight:500;margin-bottom:3px}
-.est-form input,.est-form select{width:100%;font:inherit;font-size:.92rem;padding:.65em .8em;border:1px solid #cfd5df;background:#fff;color:#222}
-.f-submit{width:100%;justify-content:center;margin-top:14px}
-.f-status{font-size:.85rem;margin:8px 0 0;min-height:1em}
+.est-form label span{display:block;font-size:.8rem;font-weight:600;margin-bottom:6px;color:#3b4252}
+.est-form .req{color:#c8202e;font-style:normal}
+.est-form input,.est-form select{width:100%;height:48px;font:inherit;font-size:.95rem;padding:0 14px;border:1px solid #d3d9e3;border-radius:var(--f-r);background:#fff;color:#1f2430;transition:border-color .15s,box-shadow .15s}
+.est-form input::placeholder{color:#9aa3b2}
+.est-form select{appearance:none;-webkit-appearance:none;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 10 5 5 5-5z' fill='%236b7385'/%3E%3C/svg%3E") no-repeat right 12px center/20px}
+.est-form input:focus,.est-form select:focus{outline:none;border-color:var(--f-focus);box-shadow:0 0 0 3px rgba(29,47,94,.15)}
+.est-form input:user-invalid{border-color:#c8202e}
+.f-submit{width:100%;justify-content:center;margin-top:18px;height:52px;font-size:1rem;white-space:nowrap}
+.est-form .f-note{font-size:.76rem;line-height:1.4;color:#7a8190;margin:10px 0 0;max-width:none}
+.f-status{font-size:.85rem;margin:6px 0 0;min-height:1em;font-weight:500}
+@media (max-width:560px){.f-grid{grid-template-columns:1fr}.est-form .f-submit{width:100%;padding:0 16px}}
 /* before/after */
 [data-ba]{position:relative;overflow:hidden;user-select:none;aspect-ratio:4/3;background:#ddd}
 [data-ba]>img,.ba-before img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -117,11 +128,9 @@ address{font-style:normal}
 .hero h1{font-family:Caprasimo,serif;font-weight:400;font-size:clamp(2.4rem,4.6vw,3.9rem);line-height:1.08;margin-bottom:20px}
 .hero p{font-size:1.12rem;max-width:560px;opacity:.95}
 .hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.hero .est-form{background:#fff;color:#222;padding:28px;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.f-call{font-weight:700;color:var(--navy);font-size:1.12rem;margin:0}
-.f-call a{color:var(--red);text-decoration:none}
-.f-sub{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:#667;margin:2px 0 14px}
-.est-form input,.est-form select{border-radius:4px}
+.hero .est-form{background:#fff;color:#222;padding:32px 30px 26px;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.35);border-top:4px solid var(--red)}
+.hero .f-title{color:var(--navy)}
+.hero .f-sub a{color:var(--red)}
 /* section heads with their house underline */
 .sec{padding:92px 0}
 .sec-grey{background:var(--grey)}
@@ -213,7 +222,7 @@ address{font-style:normal}
   .steps{grid-template-columns:1fr}.rv{flex-basis:85%}
   .ft-wrap{grid-template-columns:1fr 1fr}
 }
-@media (max-width:600px){.svc-grid,.proj-photos{grid-template-columns:1fr}.ft-wrap{grid-template-columns:1fr}.sec{padding:64px 0}.f-grid{grid-template-columns:1fr}}
+@media (max-width:600px){.hdr-in>.btn{padding:.65em .9em;font-size:.82rem;white-space:nowrap}.hdr-logo img{width:110px}.svc-grid,.proj-photos{grid-template-columns:1fr}.ft-wrap{grid-template-columns:1fr}.sec{padding:64px 0}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "RoofingContractor", "@id": "https://busyboysroofing.com/#business", "name": "Busy Boys Roofing Ltd.", "alternateName": "Busy Boys Roofing LTD", "slogan": "Quality and Value that Lasts", "description": "For over three decades, Busy Boys Roofing has been the name Surrey homeowners and businesses trust for superior roofing solutions. With a commitment to top-quality materials, expert installations, and industry-leading warranties, we ensure every project meets the highest standards of durability and craftsmanship. Recognized among the best in the industry, our dedication to customer satisfaction has earned us prestigious awards and glowing testimonials.", "url": "https://busyboysroofing.com/", "logo": "https://busyboysroofing.com/assets/logo-busyboys.png", "image": "https://busyboysroofing.com/assets/hero_poster.jpg", "telephone": "+1-604-418-5500", "email": "mike@busyboysroofing.com", "foundingDate": "1994", "priceRange": "Free estimates", "address": {"@type": "PostalAddress", "streetAddress": "#100 17813 64 Ave", "addressLocality": "Surrey", "addressRegion": "BC", "postalCode": "V3S 1Z3", "addressCountry": "CA"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "07:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:00", "closes": "17:00"}], "areaServed": [{"@type": "City", "name": "Aldergrove, BC"}, {"@type": "City", "name": "Burnaby, BC"}, {"@type": "City", "name": "Cloverdale, BC"}, {"@type": "City", "name": "Coquitlam, BC"}, {"@type": "City", "name": "Delta, BC"}, {"@type": "City", "name": "Fort Langley, BC"}, {"@type": "City", "name": "Ladner, BC"}, {"@type": "City", "name": "Langley, BC"}, {"@type": "City", "name": "Maple Ridge, BC"}, {"@type": "City", "name": "New Westminster, BC"}, {"@type": "City", "name": "North Vancouver, BC"}, {"@type": "City", "name": "Port Coquitlam, BC"}, {"@type": "City", "name": "Port Moody, BC"}, {"@type": "City", "name": "Pitt Meadows, BC"}, {"@type": "City", "name": "Richmond, BC"}, {"@type": "City", "name": "Surrey, BC"}, {"@type": "City", "name": "Tsawwassen, BC"}, {"@type": "City", "name": "Vancouver, BC"}, {"@type": "City", "name": "West Vancouver, BC"}, {"@type": "City", "name": "White Rock, BC"}], "sameAs": ["https://www.facebook.com/busyboysroofing", "https://www.bbb.org/ca/bc/surrey/profile/metal-roofing-contractors/busy-boys-roofing-ltd-0037-1230140/", "https://www.google.com/maps?cid=6430212016505976748", "https://www.renovationfind.com/companies/busy-boys-roofing-ltd-7844", "https://www.youtube.com/watch?v=3TUpuyqQdyg"], "award": ["ThreeBest Rated", "RenovationFind A+ rating", "Better Business Bureau A+ rating", "Peace Arch Hospital Foundation 2025 Healthcare Champion"], "hasCredential": ["CertainTeed SELECT ShingleMaster Roofing Contractor", "CertainTeed ShingleMaster", "IKO ShieldPRO Plus+ Partner", "Malarkey Certified Contractor", "VELUX Certified Installer"], "knowsAbout": ["Residential roofing", "Commercial roofing", "Multi-family roofing", "Re-roofing", "Cedar shake to asphalt shingle conversion", "Skylight installation", "Gutter installation", "Gutter guards", "CertainTeed", "Malarkey", "IKO", "VELUX", "Soprema"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Roofing & Exterior Services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Residential Roofing", "description": "Protect your home with expert residential roofing services. We provide high-quality materials, professional installation, and durable solutions to ensure long-lasting protection and curb appeal.", "url": "https://busyboysroofing.com/residential-overview", "provider": {"@id": "https://busyboysroofing.com/#business"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Commercial Roofing", "description": "Reliable and efficient commercial roofing designed for businesses of all sizes. Our team delivers top-tier materials and expert craftsmanship to maximize durability and energy efficiency.", "url": "https://busyboysroofing.com/commercial-overview", "provider": {"@id": "https://busyboysroofing.com/#business"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Multi-Family Roofing", "description": "Specialized roofing solutions for apartments, condos, and townhomes. We offer durable, weather-resistant materials and expert installation to protect multi-family properties for years to come.", "url": "https://busyboysroofing.com/multi-family-roofing", "provider": {"@id": "https://busyboysroofing.com/#business"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Skylights", "description": "Brighten your space with professionally installed skylights. Our energy-efficient options improve natural lighting, ventilation, and aesthetics, adding beauty and functionality to your home or business.", "url": "https://busyboysroofing.com/velux-2020-overview", "provider": {"@id": "https://busyboysroofing.com/#business"}}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Gutters", "description": "Ensure proper drainage with our custom gutter solutions. We install and maintain high-performance gutters that prevent water damage, protect your foundation, and enhance your property's longevity.", "url": "https://busyboysroofing.com/gutter-overview21", "provider": {"@id": "https://busyboysroofing.com/#business"}}}]}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://busyboysroofing.com/#website", "url": "https://busyboysroofing.com/", "name": "Busy Boys Roofing LTD", "publisher": {"@id": "https://busyboysroofing.com/#business"}, "inLanguage": "en-CA"}</script>
@@ -245,18 +254,21 @@ address{font-style:normal}
       <p>Delivering Quality Materials, Expert Craftsmanship, and Reliable Warranties for Homes and Businesses Across Surrey, BC.</p>
       <div class="hero-btns"><a class="btn btn-red" href="https://busyboysroofing.com/Contact-Us">Contact Us</a><a class="btn btn-ghost" href="https://busyboysroofing.com/project/">Our Projects</a></div>
     </div>
-    <form class="est-form" action="#" method="post" data-est novalidate>
-  <p class="f-call">Call us today: <a href="tel:+16044185500">(604) 418-5500</a></p><p class="f-sub">Or complete our form to contact us via email:</p>
-  <div class="f-grid">
-    <label class="f-full"><span>First &amp; Last Name *</span><input name="name" autocomplete="name" required></label>
-    <label class="f-full"><span>Project Address</span><input name="address" autocomplete="street-address"></label>
-    <label class="f-full"><span>City, Province or Postal Code</span><input name="city" autocomplete="address-level2"></label>
-    <label><span>Phone *</span><input name="phone" type="tel" autocomplete="tel" required></label>
-    <label><span>Email *</span><input name="email" type="email" autocomplete="email" required></label>
-    <label class="f-full"><span>Requested Service</span><select name="service"><option value="">Select a service</option><option>Roofing</option><option>Skylights</option><option>Gutters</option></select></label>
+    <form class="est-form" action="#" method="post" data-est novalidate aria-labelledby="est-title">
+  <div class="f-head"><h2 class="f-title" id="est-title">Request an Estimate</h2><p class="f-sub">Call us today at <a href="tel:+16044185500">(604) 418-5500</a>, or complete our form to contact us via email.</p></div>
+  <div class="f-body">
+    <div class="f-grid">
+      <label class="f-full"><span>First &amp; Last Name <i class="req" aria-hidden="true">*</i></span><input name="name" autocomplete="name" placeholder="Your name" required></label>
+      <label><span>Phone <i class="req" aria-hidden="true">*</i></span><input name="phone" type="tel" autocomplete="tel" placeholder="Phone number" required></label>
+      <label><span>Email <i class="req" aria-hidden="true">*</i></span><input name="email" type="email" autocomplete="email" placeholder="you@email.com" required></label>
+      <label class="f-full"><span>Project Address</span><input name="address" autocomplete="street-address" placeholder="Street address"></label>
+      <label><span>City, Province or Postal Code</span><input name="city" autocomplete="address-level2" placeholder="e.g. Surrey, BC"></label>
+      <label><span>Requested Service</span><select name="service"><option value="">Select a service</option><option>Roofing</option><option>Skylights</option><option>Gutters</option></select></label>
+    </div>
+    <button class="btn btn-red f-submit" type="submit">Request a Free Estimate</button>
+    <p class="f-note"><i class="req">*</i> Required fields</p>
+    <p class="f-status" role="status"></p>
   </div>
-  <button class="btn btn-red f-submit" type="submit">Submit</button>
-  <p class="f-status" role="status"></p>
 </form>
   </div>
 </section>
