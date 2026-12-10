@@ -1,28 +1,403 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Busy Boys Roofing: Homepage Drafts</title><meta name="robots" content="noindex">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Busy Boys Roofing | Homepage Option 1</title>
+<meta name="robots" content="noindex">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
-<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon-32.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Poppins,sans-serif;background:#f3f5f8;color:#333}
-header{background:#14213f;color:#fff;padding:46px 24px 90px;text-align:center}
-header img{width:170px;background:#fff;padding:10px 14px;border-radius:6px;margin-bottom:22px}
-h1{font-family:Caprasimo,serif;font-weight:400;font-size:clamp(2rem,4vw,2.8rem);margin:0 0 10px}
-header p{max-width:640px;margin:0 auto;opacity:.85}
-.grid{max-width:1180px;margin:-60px auto 60px;padding:0 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.card{background:#fff;border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 14px 34px rgba(20,33,63,.12);display:flex;flex-direction:column;transition:transform .2s}
-.card:hover{transform:translateY(-4px)}
-.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-.card div{padding:24px 26px 28px;display:flex;flex-direction:column;flex:1}
-.card small{color:#c8202e;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem}
-.card h2{color:#1d2f5e;margin:4px 0 10px;font-size:1.4rem}
-.card p{font-size:.92rem;line-height:1.6;flex:1}
-.card span{color:#c8202e;font-weight:600}
-footer{text-align:center;font-size:.82rem;color:#778;padding:0 24px 40px;max-width:760px;margin:0 auto;line-height:1.6}
-@media(max-width:900px){.grid{grid-template-columns:1fr}}
-</style></head><body>
-<header><img src="assets/logo-busyboys.png" alt="Busy Boys Roofing Ltd."><h1>Homepage Drafts</h1>
-<p>Three directions for the new homepage. Each one keeps your current navigation, sections, content and features, and uses only your own photos and video.</p></header>
-<main class="grid"><a class="card" href="draft-a.html"><img src="assets/proj_grey_house.jpg" alt=""><div><small>Draft A</small><h2>Familiar, refined</h2><p>Your current homepage, section for section, rebuilt with cleaner spacing and a lighter finish. Video hero with the full estimate form beside it, the house-icon section headings you already use, and every section in its existing order.</p><span>Open Draft A &rarr;</span></div></a><a class="card" href="draft-b.html"><img src="assets/proj_church_side.jpg" alt=""><div><small>Draft B</small><h2>Bold, modern</h2><p>Full-screen hero video, a trust bar with your BBB, RenovationFind and ThreeBest ratings, large photo tiles for each service and a dark, high-contrast look. Same sections and content, presented with more impact.</p><span>Open Draft B &rarr;</span></div></a><a class="card" href="draft-c.html"><img src="assets/proj_cedar_home.jpg" alt=""><div><small>Draft C</small><h2>Warm, local</h2><p>Softer and friendlier: warm neutrals, rounded corners and your community work alongside your certifications. Same sections and content, with the hero video framed beside your headline.</p><span>Open Draft C &rarr;</span></div></a></main>
-<footer>Use the switcher in the bottom-left corner of each draft to move between them. Links in the drafts go to the matching pages on your current website.</footer>
-</body></html>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;font-size:16px;line-height:1.65;color:#333}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0 0 .5em;line-height:1.2}
+p{margin:0 0 1em}
+ul{margin:0;padding:0;list-style:none}
+svg{width:1em;height:1em;fill:currentColor;flex:none}
+button{font:inherit;cursor:pointer}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:10px 16px;z-index:999}
+.skip:focus{left:10px;top:10px}
+:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:.5em;padding:.85em 1.6em;font-weight:600;font-size:.95rem;text-decoration:none;border:2px solid transparent;transition:background .2s,color .2s,transform .2s;line-height:1.2}
+.btn svg{font-size:1.1em}
+/* forms */
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.f-full{grid-column:1/-1}
+.est-form label span{display:block;font-size:.78rem;font-weight:500;margin-bottom:3px}
+.est-form input,.est-form select{width:100%;font:inherit;font-size:.92rem;padding:.65em .8em;border:1px solid #cfd5df;background:#fff;color:#222}
+.f-submit{width:100%;justify-content:center;margin-top:14px}
+.f-status{font-size:.85rem;margin:8px 0 0;min-height:1em}
+/* before/after */
+[data-ba]{position:relative;overflow:hidden;user-select:none;aspect-ratio:4/3;background:#ddd}
+[data-ba]>img,.ba-before img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba-before{position:absolute;inset:0 auto 0 0;width:50%;overflow:hidden}
+.ba-before img{width:auto;max-width:none;height:100%}
+[data-ba] input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-handle{position:absolute;top:0;bottom:0;width:3px;background:#fff;transform:translateX(-50%);pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;width:42px;height:42px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.ba-handle span::before,.ba-handle span::after{content:"";position:absolute;top:50%;border:6px solid transparent;transform:translateY(-50%)}
+.ba-handle span::before{left:7px;border-right-color:#1f356b}.ba-handle span::after{right:7px;border-left-color:#1f356b}
+.ba-tag{position:absolute;top:14px;padding:4px 12px;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.ba-tag-b{left:14px}.ba-tag-a{right:14px}
+/* video facade */
+.yt{position:relative;display:block}
+.yt img{width:100%;height:100%;object-fit:cover}
+.yt-play{position:absolute;top:50%;left:50%;width:72px;height:72px;border-radius:50%;background:#c8202e;color:#fff;display:grid;place-items:center;transform:translate(-50%,-50%);box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .2s}
+.yt-play svg{width:30px;height:30px;margin-left:4px}
+.yt:hover .yt-play{transform:translate(-50%,-50%) scale(1.08)}
+.stars{color:#f5a10b;letter-spacing:2px}
+.rbar{background:#2b2b2b;color:#d6d6d6;font:500 12.5px/1.2 Poppins,system-ui,sans-serif}
+.rbar-in{max-width:1320px;margin:0 auto;padding:8px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rbar-who{display:flex;align-items:center;gap:12px}
+.rbar-who img{width:74px;height:auto;opacity:.9}
+.rbar-who span{padding-left:12px;border-left:1px solid #555}
+.rbar-tabs{display:flex;gap:4px}
+.rbar-tabs a{color:#d6d6d6;text-decoration:none;padding:6px 12px;border-radius:3px}
+.rbar-tabs a:hover{background:#3a3a3a;color:#fff}
+.rbar-tabs a[aria-current]{background:#fff;color:#222}
+@media (max-width:600px){.rbar-who span{display:none}.rbar-in{justify-content:center}}
+/* reveal */
+.js [data-in]{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.js [data-in].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js [data-in]{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+:root{--navy:#1d2f5e;--navy-d:#14213f;--red:#c8202e;--red-d:#a51a26;--grey:#f3f5f8;--line:#e2e6ee}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-d)}
+.btn-ghost{border-color:#fff;color:#fff}.btn-ghost:hover{background:#fff;color:var(--navy)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy-d)}
+.btn{border-radius:4px}
+/* header */
+.hdr{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 1px 0 var(--line);transition:box-shadow .2s}
+.hdr.scrolled{box-shadow:0 6px 24px rgba(20,33,63,.1)}
+.hdr-in{display:flex;align-items:center;gap:18px;max-width:1320px;margin:0 auto;padding:12px 28px}
+.hdr-logo img{width:136px;height:auto}
+.nav{margin-right:auto}
+.nav>ul{display:flex;gap:4px}
+.nav a,.sub-btn{display:flex;align-items:center;gap:2px;padding:10px 9px;font-size:.78rem;font-weight:600;letter-spacing:.04em;white-space:nowrap;text-transform:uppercase;text-decoration:none;color:var(--navy);background:none;border:0}
+.nav a:hover,.sub-btn:hover,.nav a[aria-current]{color:var(--red)}
+.has-sub{position:relative}
+.sub{position:absolute;top:100%;left:0;min-width:230px;background:#fff;border-top:3px solid var(--red);box-shadow:0 12px 30px rgba(0,0,0,.12);padding:8px 0;display:none}
+.has-sub:hover .sub,.has-sub.open .sub{display:block}
+.sub a{text-transform:none;letter-spacing:0;font-weight:500;padding:9px 18px}
+.hdr-contact{display:flex;flex-direction:column;align-items:flex-end;font-size:.82rem;line-height:1.5}
+.hdr-contact a{text-decoration:none;color:var(--navy);display:flex;align-items:center;gap:6px}
+.hdr-contact a:first-child{font-weight:700;font-size:1rem}
+.hdr-contact svg{color:var(--red)}
+.menu-btn{display:none;background:none;border:0;font-size:28px;color:var(--navy)}
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:var(--navy-d)}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,22,44,.86) 0%,rgba(14,22,44,.6) 55%,rgba(14,22,44,.35) 100%)}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-top:84px;padding-bottom:84px}
+.hero h1{font-family:Caprasimo,serif;font-weight:400;font-size:clamp(2.4rem,4.6vw,3.9rem);line-height:1.08;margin-bottom:20px}
+.hero p{font-size:1.12rem;max-width:560px;opacity:.95}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero .est-form{background:#fff;color:#222;padding:28px;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.f-call{font-weight:700;color:var(--navy);font-size:1.12rem;margin:0}
+.f-call a{color:var(--red);text-decoration:none}
+.f-sub{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:#667;margin:2px 0 14px}
+.est-form input,.est-form select{border-radius:4px}
+/* section heads with their house underline */
+.sec{padding:92px 0}
+.sec-grey{background:var(--grey)}
+.sh{text-align:center;max-width:760px;margin:0 auto 44px}
+.sh h2,.ih h2{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:600;color:var(--navy)}
+.under{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 18px}
+.under::before,.under::after{content:"";width:46px;height:2px;background:var(--red)}
+.under img{width:30px}
+.ih .under{justify-content:flex-start}.ih .under::before{display:none}
+/* intro */
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.intro .yt{border-radius:6px;overflow:hidden;box-shadow:0 14px 40px rgba(20,33,63,.18);aspect-ratio:16/9}
+.awards{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:22px}
+.awards img{height:74px;width:auto}
+.ticks{display:grid;gap:12px;margin-top:22px}
+.ticks li{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--navy)}
+.ticks svg{width:26px;height:26px;padding:5px;border-radius:50%;background:var(--red);color:#fff}
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
+.svc{grid-column:span 2;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.svc:nth-child(4){grid-column:2/span 2}
+.svc:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(20,33,63,.12)}
+.svc img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.svc-b{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+.svc h3{color:var(--navy);font-size:1.18rem;font-weight:600}
+.svc p{font-size:.92rem;flex:1}
+.svc .more{display:inline-flex;align-items:center;gap:6px;color:var(--red);font-weight:600;text-decoration:none;font-size:.9rem}
+/* certifications */
+.badges{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 40px}
+.badges img{height:84px;width:auto;max-width:150px;object-fit:contain}
+/* projects */
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.ba{border-radius:6px;box-shadow:0 14px 40px rgba(20,33,63,.18)}
+.recent{margin:22px 0 26px;border-top:1px solid var(--line)}
+.recent li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.recent svg{color:var(--red);margin-top:4px}
+.recent b{color:var(--navy)}
+.proj-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.proj-photos figure{margin:0}
+.proj-photos img{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:6px}
+.proj-photos figcaption{font-size:.8rem;color:#667;margin-top:6px}
+/* reviews */
+.rv-wrap{position:relative}
+.rv-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 20px;scrollbar-width:none}
+.rv-track::-webkit-scrollbar{display:none}
+.rv{flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px;display:flex;flex-direction:column}
+.rv p{font-size:.94rem;flex:1}
+.rv footer{display:flex;align-items:center;gap:12px}
+.rv-av{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:600}
+.rv footer b{display:block;color:var(--navy);font-size:.95rem}
+.rv small{display:flex;align-items:center;gap:5px;color:#778;font-size:.78rem}
+.rv-ctrl{display:flex;justify-content:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.rv-arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);display:grid;place-items:center;font-size:24px}
+.rv-arrow:hover{background:var(--navy);color:#fff}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+.step{background:#fff;border-radius:6px;padding:34px 30px;border-top:4px solid var(--red);box-shadow:0 8px 26px rgba(20,33,63,.07)}
+.step-n{font-family:Caprasimo,serif;font-size:2.8rem;line-height:1;color:var(--red);margin-bottom:12px}
+.step h3{color:var(--navy);font-size:1.15rem;font-weight:600}
+.step p{font-size:.92rem;margin:0}
+.center{text-align:center;margin-top:40px}
+/* footer */
+.ft{background:var(--navy-d);color:#c9d1e3;font-size:.9rem}
+.ft-wrap{max-width:1200px;margin:0 auto;padding:70px 28px 40px;display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr;gap:40px}
+.ft-logo{width:180px;margin-bottom:16px}
+.ft h2{color:#fff;font-size:1.05rem;font-weight:600}
+.ft h3{color:#fff;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+.ft a{text-decoration:none}.ft a:hover{color:#fff}
+.ft p a,.ft-col>p{display:flex;align-items:flex-start;gap:8px}
+.ft p svg{margin-top:5px;color:var(--red)}
+.ft li{margin-bottom:7px}
+.ft-brand .btn{margin-top:10px}
+.ft-fin img{max-width:230px;margin-top:18px}
+.ft-dir{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:600}
+.ft-social{display:flex;gap:10px;margin:18px 0}
+.ft-social a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff;font-size:18px}
+.ft-bbb img{width:170px}
+.ft-areas{max-width:1200px;margin:0 auto;padding:0 28px 26px;font-size:.8rem;color:#9aa5bf}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.1);max-width:1200px;margin:0 auto;padding:20px 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.8rem}
+.ft-bottom a{display:inline-flex;align-items:center;gap:8px}
+@media (max-width:1240px){.hdr-contact{display:none}}
+@media (max-width:980px){
+  .menu-btn{display:block;margin-left:auto}
+  .nav{position:absolute;top:100%;left:0;right:0;background:#fff;box-shadow:0 12px 24px rgba(0,0,0,.1);display:none;margin:0}
+  .nav.open{display:block}.nav>ul{flex-direction:column;padding:10px 18px 18px}
+  .sub{position:static;box-shadow:none;border:0;padding-left:12px}
+  .hero-in,.intro,.proj{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr 1fr}.svc,.svc:nth-child(4){grid-column:auto}
+  .steps{grid-template-columns:1fr}.rv{flex-basis:85%}
+  .ft-wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){.svc-grid,.proj-photos{grid-template-columns:1fr}.ft-wrap{grid-template-columns:1fr}.sec{padding:64px 0}.f-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="rbar" role="navigation" aria-label="Homepage options">
+  <div class="rbar-in">
+    <span class="rbar-who"><img src="assets/logo-white.png" alt="Page Pros" width="74" height="13"><span>Homepage options for Busy Boys Roofing</span></span>
+    <span class="rbar-tabs"><a href="index.html" aria-current=page>Option 1</a><a href="option-2.html">Option 2</a><a href="option-3.html">Option 3</a></span>
+  </div>
+</div>
+
+<header class="hdr"><div class="hdr-in">
+  <a class="hdr-logo" href="https://busyboysroofing.com/"><img src="assets/logo-busyboys.png" alt="Busy Boys Roofing Ltd., since 1994" width="150" height="69"></a>
+  <nav class="nav" id="site-nav" aria-label="Main"><ul><li><a href="https://busyboysroofing.com/" aria-current="page">Home</a></li><li class="has-sub"><button type="button" class="sub-btn" aria-expanded="false">About<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5z"/></svg></button><ul class="sub"><li><a href="https://busyboysroofing.com/About-Us">Our Company</a></li><li><a href="https://busyboysroofing.com/Our-Roofing-System">Roofing System</a></li><li><a href="https://busyboysroofing.com/Warranty-Of-Work">Warranty & Certifications</a></li></ul></li><li class="has-sub"><button type="button" class="sub-btn" aria-expanded="false">Services<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5z"/></svg></button><ul class="sub"><li><a href="https://busyboysroofing.com/residential-overview">Residential Roofing</a></li><li><a href="https://busyboysroofing.com/commercial-overview">Commercial Roofing</a></li><li><a href="https://busyboysroofing.com/multi-family-roofing">Multi-Family Roofing</a></li><li><a href="https://busyboysroofing.com/velux-2020-overview">Skylights</a></li><li><a href="https://busyboysroofing.com/gutter-overview21">Gutters</a></li></ul></li><li><a href="https://busyboysroofing.com/project/">Projects</a></li><li><a href="https://busyboysroofing.com/Portfolio">Portfolio</a></li><li><a href="https://busyboysroofing.com/finance-overview">Financing</a></li><li><a href="https://busyboysroofing.com/Review">Reviews</a></li><li><a href="https://busyboysroofing.com/Contact-Us">Contact Us</a></li></ul></nav>
+  <div class="hdr-contact"><a href="tel:+16044185500"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .58 3.6 1 1 0 0 1-.25 1z"/></svg>(604) 418-5500</a><a href="mailto:mike@busyboysroofing.com">mike@busyboysroofing.com</a></div>
+  <a class="btn btn-red" href="https://busyboysroofing.com/request-estimate">Free Estimate</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+</div></header>
+<main id="main">
+<section class="hero">
+  <video data-hero autoplay muted loop playsinline poster="assets/hero_poster.jpg"><source src="assets/hero.mp4" type="video/mp4"></video>
+  <div class="wrap hero-in">
+    <div>
+      <h1>Surrey's Trusted Roofing Pros Since 1994</h1>
+      <p>Delivering Quality Materials, Expert Craftsmanship, and Reliable Warranties for Homes and Businesses Across Surrey, BC.</p>
+      <div class="hero-btns"><a class="btn btn-red" href="https://busyboysroofing.com/Contact-Us">Contact Us</a><a class="btn btn-ghost" href="https://busyboysroofing.com/project/">Our Projects</a></div>
+    </div>
+    <form class="est-form" action="#" method="post" data-est novalidate>
+  <p class="f-call">Call us today: <a href="tel:+16044185500">(604) 418-5500</a></p><p class="f-sub">Or complete our form to contact us via email:</p>
+  <div class="f-grid">
+    <label class="f-full"><span>First &amp; Last Name *</span><input name="name" autocomplete="name" required></label>
+    <label class="f-full"><span>Project Address</span><input name="address" autocomplete="street-address"></label>
+    <label class="f-full"><span>City, Province or Postal Code</span><input name="city" autocomplete="address-level2"></label>
+    <label><span>Phone *</span><input name="phone" type="tel" autocomplete="tel" required></label>
+    <label><span>Email *</span><input name="email" type="email" autocomplete="email" required></label>
+    <label class="f-full"><span>Requested Service</span><select name="service"><option value="">Select a service</option><option>Roofing</option><option>Skylights</option><option>Gutters</option></select></label>
+  </div>
+  <button class="btn btn-red f-submit" type="submit">Submit</button>
+  <p class="f-status" role="status"></p>
+</form>
+  </div>
+</section>
+
+<section class="sec"><div class="wrap intro">
+  <div data-in><a class="yt" href="https://www.youtube.com/watch?v=3TUpuyqQdyg" target="_blank" rel="noopener" aria-label="Watch the Busy Boys Roofing award video on YouTube">
+  <img src="assets/facade.jpg" alt="Busy Boys Roofing Ltd. award-winning roofing contractors in Surrey video" loading="lazy">
+  <span class="yt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+</a><div class="awards">
+  <img src="assets/badges/threebest.png" alt="ThreeBest Rated" loading="lazy">
+  <a href="https://www.renovationfind.com/companies/busy-boys-roofing-ltd-7844" target="_blank" rel="noopener"><img src="assets/badges/renovationfind_aplus.png" alt="RenovationFind A+ rating" loading="lazy"></a>
+</div></div>
+  <div class="ih" data-in>
+    <h2>Quality and Value that Lasts</h2><div class="under"><img src="assets/logo-house-red.png" alt=""></div>
+    <p>For over three decades, Busy Boys Roofing has been the name Surrey homeowners and businesses trust for superior roofing solutions. With a commitment to top-quality materials, expert installations, and industry-leading warranties, we ensure every project meets the highest standards of durability and craftsmanship. Recognized among the best in the industry, our dedication to customer satisfaction has earned us prestigious awards and glowing testimonials.</p>
+    <ul class="ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>30+ Years of Experience</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Award-Winning Roofing Services</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Top-Quality Materials &amp; Craftsmanship</li></ul>
+  </div>
+</div></section>
+
+<section class="sec sec-grey"><div class="wrap">
+  <div class="sh"><h2>Comprehensive Roofing &amp; Exterior Solutions</h2><div class="under"><img src="assets/logo-house-red.png" alt=""></div><p>From durable roofing to efficient gutters, and skylights, we provide expert services designed to protect and enhance your home or business. With top-quality materials and skilled craftsmanship, we ensure long-lasting performance and peace of mind.</p></div>
+  <div class="svc-grid"><article class="svc" data-in><img src="assets/svc_residential.jpg" alt="Residential Roofing by Busy Boys Roofing" loading="lazy">
+      <div class="svc-b"><h3>Residential Roofing</h3><p>Protect your home with expert residential roofing services. We provide high-quality materials, professional installation, and durable solutions to ensure long-lasting protection and curb appeal.</p><a class="more" href="https://busyboysroofing.com/residential-overview">Learn more <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v2h12l-5.5 5.5L12 20l8-8-8-8-1.5 1.5L16 11z"/></svg></a></div></article><article class="svc" data-in><img src="assets/svc_commercial.jpg" alt="Commercial Roofing by Busy Boys Roofing" loading="lazy">
+      <div class="svc-b"><h3>Commercial Roofing</h3><p>Reliable and efficient commercial roofing designed for businesses of all sizes. Our team delivers top-tier materials and expert craftsmanship to maximize durability and energy efficiency.</p><a class="more" href="https://busyboysroofing.com/commercial-overview">Learn more <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v2h12l-5.5 5.5L12 20l8-8-8-8-1.5 1.5L16 11z"/></svg></a></div></article><article class="svc" data-in><img src="assets/svc_multifamily.jpg" alt="Multi-Family Roofing by Busy Boys Roofing" loading="lazy">
+      <div class="svc-b"><h3>Multi-Family Roofing</h3><p>Specialized roofing solutions for apartments, condos, and townhomes. We offer durable, weather-resistant materials and expert installation to protect multi-family properties for years to come.</p><a class="more" href="https://busyboysroofing.com/multi-family-roofing">Learn more <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v2h12l-5.5 5.5L12 20l8-8-8-8-1.5 1.5L16 11z"/></svg></a></div></article><article class="svc" data-in><img src="assets/sky2.jpg" alt="Skylights by Busy Boys Roofing" loading="lazy">
+      <div class="svc-b"><h3>Skylights</h3><p>Brighten your space with professionally installed skylights. Our energy-efficient options improve natural lighting, ventilation, and aesthetics, adding beauty and functionality to your home or business.</p><a class="more" href="https://busyboysroofing.com/velux-2020-overview">Learn more <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v2h12l-5.5 5.5L12 20l8-8-8-8-1.5 1.5L16 11z"/></svg></a></div></article><article class="svc" data-in><img src="assets/svc_gutters.jpg" alt="Gutters by Busy Boys Roofing" loading="lazy">
+      <div class="svc-b"><h3>Gutters</h3><p>Ensure proper drainage with our custom gutter solutions. We install and maintain high-performance gutters that prevent water damage, protect your foundation, and enhance your property's longevity.</p><a class="more" href="https://busyboysroofing.com/gutter-overview21">Learn more <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v2h12l-5.5 5.5L12 20l8-8-8-8-1.5 1.5L16 11z"/></svg></a></div></article></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh"><h2>Certified by Industry Leaders for Superior Quality</h2><div class="under"><img src="assets/logo-house-red.png" alt=""></div><p>At Busy Boys Roofing LTD, we are proud to be certified by some of the most trusted roofing manufacturers in the industry. Our certifications reflect our commitment to using top-quality materials, following best installation practices, and delivering long-lasting results. When you choose us, you're getting expert craftsmanship backed by industry-leading warranties and standards.</p></div>
+  <div class="badges"><img src="assets/badges/certainteed_select_badge.png" alt="CertainTeed SELECT ShingleMaster Roofing Contractor" loading="lazy"><img src="assets/badges/certainteed.png" alt="CertainTeed ShingleMaster" loading="lazy"><img src="assets/badges/iko.png" alt="IKO ShieldPRO Plus+ Partner" loading="lazy"><img src="assets/badges/malarkey.png" alt="Malarkey Certified Contractor" loading="lazy"><img src="assets/badges/velux.png" alt="VELUX Certified Installer" loading="lazy"><img src="assets/badges/havan.png" alt="HAVAN member" loading="lazy"><img src="assets/badges/healthcare_champion.jpg" alt="Peace Arch Hospital Foundation 2025 Healthcare Champion" loading="lazy"></div>
+</div></section>
+
+<section class="sec sec-grey"><div class="wrap">
+  <div class="proj">
+    <div class="ih" data-in>
+      <h2>Real Projects, Real Results</h2><div class="under"><img src="assets/logo-house-red.png" alt=""></div>
+      <p>Explore our completed roofing, gutter, and skylight projects with our interactive project map. We take pride in delivering top-quality craftsmanship, and now you can see it for yourself, right in your own community.</p><p>Simply click on a location near you to view real images, project details, and learn more about the services we provided. See why homeowners and businesses across Surrey and beyond continue to choose Busy Boys Roofing for their exterior solutions.</p>
+      <ul class="recent"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg><span><b>15748 87A Ave, Surrey</b><br>Installed CertainTeed Landmark Pro lifetime shingle, colour Heather Blend, built-in gutter, and replaced VELUX skylight.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg><span><b>5580 Wallace Ave, Delta</b><br>Installed CertainTeed Landmark AR lifetime shingle, colour Moire Black, installed Duraflo 6075, and CertainTeed intake vent.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg><span><b>4535 W 1st Ave, Vancouver</b><br>Replaced cedar roof using CertainTeed Landmark Pro lifetime shingle, colour Heather Blend, and installed Soprema two-ply torch system.</span></li></ul>
+      <a class="btn btn-navy" href="https://busyboysroofing.com/project/">View Projects Map <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v2h12l-5.5 5.5L12 20l8-8-8-8-1.5 1.5L16 11z"/></svg></a>
+    </div>
+    <div data-in><div class="ba" data-ba>
+  <img src="assets/after.jpg" alt="Skylights after replacement by Busy Boys Roofing" loading="lazy">
+  <div class="ba-before"><img src="assets/before.jpg" alt="Skylights before replacement" loading="lazy"></div>
+  <span class="ba-tag ba-tag-b">Before</span><span class="ba-tag ba-tag-a">After</span>
+  <div class="ba-handle" aria-hidden="true"><span></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="Move image comparison slider">
+</div></div>
+  </div>
+  <div class="proj-photos"><figure data-in><img src="assets/proj_surrey_truck.jpg" alt="Busy Boys Roofing project: 1039 165 Street, Surrey" loading="lazy"><figcaption>1039 165 Street, Surrey</figcaption></figure><figure data-in><img src="assets/proj_church_roof.jpg" alt="Busy Boys Roofing project: St. Andrew's Newton, Surrey" loading="lazy"><figcaption>St. Andrew's Newton, Surrey</figcaption></figure><figure data-in><img src="assets/proj_shingles_vents.jpg" alt="Busy Boys Roofing project: 1828 Lemax Ave, Coquitlam" loading="lazy"><figcaption>1828 Lemax Ave, Coquitlam</figcaption></figure></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh"><h2>Hear From Our Happy Customers</h2><div class="under"><img src="assets/logo-house-red.png" alt=""></div><p>We take pride in delivering top-quality roofing, gutters, and skylight services, and our customers agree! Read real <strong>Google reviews</strong> from homeowners and businesses who have trusted Busy Boys Roofing with their projects. See why we're a top-rated choice in Surrey and beyond.</p></div>
+  <div class="rv-wrap" data-rv>
+    <div class="rv-track"><article class="rv">
+  <span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+  <p>&ldquo;I had a roof leak and called Busy Boys Roofing. Mike came out promptly to take a look. He took the time to explain what was going on and gave me honest advice on the right fix, with no upselling. It's rare to find a contractor who does that. I highly recommend Mike and Busy Boys Roofing to anyone who needs a roofer they can trust.&rdquo;</p>
+  <footer><span class="rv-av" aria-hidden="true">C</span><span><b>Chris Gaundan</b><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3zM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22zm-5.6-8a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9zM12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.8 9.4 6 12 6z"/></svg> Google review</small></span></footer>
+</article><article class="rv">
+  <span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+  <p>&ldquo;These guys came by to check out the roof condition of a house we were purchasing and gave an honest opinion that the roof didn't need to be replaced for a few more years. They were easy to deal with, showed up on time and were honest. Will be using them for the replacement when time comes!&rdquo;</p>
+  <footer><span class="rv-av" aria-hidden="true">A</span><span><b>Andrew Caldwell</b><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3zM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22zm-5.6-8a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9zM12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.8 9.4 6 12 6z"/></svg> Google review</small></span></footer>
+</article><article class="rv">
+  <span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+  <p>&ldquo;Highly recommend Busy Boys Roofing Ltd. From start to finish, Mike and his team did an amazing job replacing our garage roof. Professional service, quality and care exceeding my expectations!&rdquo;</p>
+  <footer><span class="rv-av" aria-hidden="true">D</span><span><b>Daniel Bustin</b><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3zM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22zm-5.6-8a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9zM12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.8 9.4 6 12 6z"/></svg> Google review</small></span></footer>
+</article><article class="rv">
+  <span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+  <p>&ldquo;We had a great experience with Busy Boys Roofing! They were responsive, professional, and took the time to explain things clearly. We especially appreciated that they came back to take care of minor repairs. Their follow-up and customer service made a positive impression. Highly recommend!&rdquo;</p>
+  <footer><span class="rv-av" aria-hidden="true">L</span><span><b>Leo RN</b><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3zM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22zm-5.6-8a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9zM12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.8 9.4 6 12 6z"/></svg> Google review</small></span></footer>
+</article><article class="rv">
+  <span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+  <p>&ldquo;Appreciate how quickly Mike from Busy Boys Roofing Ltd organized everything to get our roof done. The crew was equally impressive, working very efficiently. Will definitely be referring them on to others and can see why they have so many 5 star reviews!&rdquo;</p>
+  <footer><span class="rv-av" aria-hidden="true">S</span><span><b>S F</b><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3zM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22zm-5.6-8a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9zM12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.8 9.4 6 12 6z"/></svg> Google review</small></span></footer>
+</article><article class="rv">
+  <span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+  <p>&ldquo;Installed a new roof. Very pleased with Mike and the installation. Would highly recommend this company.&rdquo;</p>
+  <footer><span class="rv-av" aria-hidden="true">R</span><span><b>Robert Wannell</b><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3zM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22zm-5.6-8a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9zM12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.8 9.4 6 12 6z"/></svg> Google review</small></span></footer>
+</article></div>
+    <div class="rv-ctrl">
+      <button class="rv-arrow" data-dir="prev" aria-label="Previous reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></button>
+      <a class="btn btn-red" href="https://busyboysroofing.com/Review">Leave Review</a>
+      <a class="btn btn-navy" href="https://www.google.com/maps?cid=6430212016505976748" target="_blank" rel="noopener">Read all on Google</a>
+      <button class="rv-arrow" data-dir="next" aria-label="Next reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z"/></svg></button>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec sec-grey"><div class="wrap">
+  <div class="sh"><h2>Getting Started is Easy!</h2><div class="under"><img src="assets/logo-house-red.png" alt=""></div><p>Ready to upgrade your home or business? At Busy Boys Roofing, we make the process seamless from start to finish. Our team ensures clear communication, expert guidance, and quality craftsmanship every step of the way. Follow our simple three-step process to get started today!</p></div>
+  <div class="steps"><div class="step" data-in><div class="step-n">01</div><h3>Request a Free Estimate</h3><p>Contact us to schedule a free consultation. We'll assess your needs, discuss your options, and provide a detailed estimate with transparent pricing.</p></div><div class="step" data-in><div class="step-n">02</div><h3>Personalized Project Planning</h3><p>Our experts will work with you to finalize the details, select the best materials, and schedule your project at a time that works for you.</p></div><div class="step" data-in><div class="step-n">03</div><h3>Professional Installation &amp; Completion</h3><p>Our certified team will complete your project with precision and care, ensuring top-quality results. We'll walk you through the final inspection to guarantee your satisfaction.</p></div></div>
+  <div class="center"><a class="btn btn-red" href="https://busyboysroofing.com/Contact-Us">Get Started Today</a></div>
+</div></section>
+</main>
+<footer class="ft ">
+  <div class="ft-wrap">
+    <div class="ft-col ft-brand">
+      <img class="ft-logo" src="assets/logo-busyboys-white.png" alt="Busy Boys Roofing Ltd." width="200" height="92">
+      <h2>Busy Boys Roofing LTD</h2>
+      <p><a href="tel:+16044185500"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .58 3.6 1 1 0 0 1-.25 1z"/></svg>(604) 418-5500</a></p>
+      <p><a href="mailto:mike@busyboysroofing.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8 7 8-5H4z"/></svg>mike@busyboysroofing.com</a></p>
+      <a class="btn btn-red" href="https://busyboysroofing.com/request-estimate">Schedule Estimate</a>
+    </div>
+    <div class="ft-col"><h3>Sitemap</h3><ul><li><a href="https://busyboysroofing.com/">Home</a></li><li><a href="https://busyboysroofing.com/About-Us">About</a></li><li><a href="https://busyboysroofing.com/residential-overview">Residential Roofing</a></li><li><a href="https://busyboysroofing.com/commercial-overview">Commercial Roofing</a></li><li><a href="https://busyboysroofing.com/multi-family-roofing">Multi-Family Roofing</a></li><li><a href="https://busyboysroofing.com/project/">Projects</a></li><li><a href="https://busyboysroofing.com/Portfolio">Portfolio</a></li><li><a href="https://busyboysroofing.com/finance-overview">Financing</a></li><li><a href="https://busyboysroofing.com/Review">Reviews</a></li><li><a href="https://busyboysroofing.com/Contact-Us">Contact Us</a></li><li><a href="https://busyboysroofing.com/Privacy">Privacy</a></li></ul></div>
+    <div class="ft-col"><h3>Products &amp; Warranties</h3><ul><li><a href="https://busyboysroofing.com/res-overview">Certainteed</a></li><li><a href="https://busyboysroofing.com/cedar-shake-1-1">Cedar Shake Shingles</a></li><li><a href="https://busyboysroofing.com/malarkey22-overview">Malarkey</a></li><li><a href="https://busyboysroofing.com/velux-2020-overview">Skylights</a></li><li><a href="https://busyboysroofing.com/soprema23-overview">Soprema</a></li></ul>
+      <a class="ft-fin" href="https://www.financeit.ca/s/w8I9RA" target="_blank" rel="noopener"><img src="assets/badges/financeit.png" alt="Financeit approved partner, apply now" loading="lazy"></a></div>
+    <div class="ft-col"><h3>Location</h3>
+      <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg><span>#100 17813 64 Ave, Surrey, BC V3S 1Z3</span></p>
+      <a class="ft-dir" href="https://www.google.com/maps/search/?api=1&query=%23100+17813+64+Ave+Surrey+BC+V3S+1Z3" target="_blank" rel="noopener">Get directions <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v2h12l-5.5 5.5L12 20l8-8-8-8-1.5 1.5L16 11z"/></svg></a>
+      <div class="ft-social">
+        <a href="https://www.facebook.com/busyboysroofing" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a>
+        <a href="https://www.google.com/maps?cid=6430212016505976748" target="_blank" rel="noopener" aria-label="Google"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3zM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22zm-5.6-8a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9zM12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5l3.3 2.6C7.2 7.8 9.4 6 12 6z"/></svg></a>
+      </div>
+      <a class="ft-bbb" href="https://www.bbb.org/ca/bc/surrey/profile/metal-roofing-contractors/busy-boys-roofing-ltd-0037-1230140/#sealclick" target="_blank" rel="noopener"><img src="https://seal-mbc.bbb.org/seals/blue-seal-280-80-bbb-1230140.png" alt="Busy Boys Roofing Ltd. BBB Business Review" width="200" height="57" loading="lazy" onerror="this.outerHTML='<span>BBB A+ Accredited</span>'"></a>
+    </div>
+  </div>
+  <p class="ft-areas"><b>Serving:</b> Aldergrove, Burnaby, Cloverdale, Coquitlam, Delta, Fort Langley, Ladner, Langley, Maple Ridge, New Westminster, North Vancouver, Port Coquitlam, Port Moody, Pitt Meadows, Richmond, Surrey, Tsawwassen, Vancouver, West Vancouver, White Rock</p>
+  <div class="ft-bottom"><span>&copy; 2026 Busy Boys Roofing Ltd.</span>
+    <a href="https://pagepros.io" target="_blank" rel="noopener">Website designed &amp; developed by <img src="assets/logo-white.png" alt="Page Pros" width="80" height="14"></a></div>
+</footer>
+<script>
+document.documentElement.classList.add('js');
+// mobile menu + dropdowns
+(function(){
+  var t=document.querySelector('.menu-btn'), n=document.getElementById('site-nav');
+  if(t&&n) t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)});
+  document.querySelectorAll('.sub-btn').forEach(function(b){
+    b.addEventListener('click',function(){var li=b.parentElement,o=!li.classList.contains('open');
+      document.querySelectorAll('.has-sub.open').forEach(function(x){x.classList.remove('open');x.querySelector('.sub-btn').setAttribute('aria-expanded','false')});
+      if(o){li.classList.add('open');b.setAttribute('aria-expanded','true')}});
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest('.has-sub'))document.querySelectorAll('.has-sub.open').forEach(function(x){x.classList.remove('open')})});
+  var h=document.querySelector('.hdr'); if(h) window.addEventListener('scroll',function(){h.classList.toggle('scrolled',window.scrollY>40)},{passive:true});
+})();
+// before / after slider
+document.querySelectorAll('[data-ba]').forEach(function(w){
+  var r=w.querySelector('input'), b=w.querySelector('.ba-before'), hd=w.querySelector('.ba-handle');
+  function set(){var v=r.value+'%'; b.style.width=v; hd.style.left=v}
+  r.addEventListener('input',set); set();
+});
+// review carousel
+document.querySelectorAll('[data-rv]').forEach(function(box){
+  var tr=box.querySelector('.rv-track');
+  box.querySelectorAll('[data-dir]').forEach(function(btn){btn.addEventListener('click',function(){
+    var c=tr.querySelector('article'); var s=c?c.getBoundingClientRect().width+24:320;
+    tr.scrollBy({left:btn.dataset.dir==='next'?s:-s,behavior:'smooth'})})});
+});
+// hero video: respect reduced motion
+(function(){var v=document.querySelector('video[data-hero]'); if(!v) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}})();
+// estimate form: opens an email to the office until a form service is connected
+document.querySelectorAll('[data-est]').forEach(function(f){
+  f.addEventListener('submit',function(e){e.preventDefault();var s=f.querySelector('.f-status');
+    if(!f.checkValidity()){s.textContent='Please fill in your name, phone and email.';f.reportValidity();return}
+    var d=new FormData(f),b=[];d.forEach(function(v,k){if(v)b.push(k+': '+v)});
+    location.href='mailto:info@busyboysroofing.com?subject='+encodeURIComponent('Estimate request')+'&body='+encodeURIComponent(b.join('\n'));
+    s.textContent='Thanks! Your email app should open with your request.'});
+});
+// fade-in on scroll
+(function(){if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('[data-in]').forEach(function(el){io.observe(el)});})();
+</script>
+</body>
+</html>
