@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..'), out = join(root, 'assets', 'live');
 const RE = /https:\/\/busyboysroofing\.com\/imageserver\/[^"'()\s#]+/g;
 const pages = [];
-for (const d of ['.', 'option-1', 'option-2', 'option-3'])
+for (const d of ['.', 'option-1', 'option-2', 'option-3', 'option-4'])
   for (const f of await readdir(join(root, d))) if (extname(f) === '.html') pages.push(join(root, d, f));
 const text = new Map(); const urls = new Map();
 for (const p of pages) { const t = await readFile(p, 'utf8'); text.set(p, t); for (const u of t.match(RE) || []) urls.set(u, ''); }
